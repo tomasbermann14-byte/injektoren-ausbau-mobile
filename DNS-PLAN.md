@@ -29,11 +29,15 @@ Hinweis: Die SPF-Regeln enthalten `a`. Wenn der A-Record auf GitHub zeigt, autor
 
 Werte geprüft gegen GitHub Docs „Managing a custom domain for your GitHub Pages site“ (abgerufen 29.11.2026).
 
-### 2.1 Vorher auf GitHub (Repo-Owner `vytahovanivstrikurenovo-afk`, Admin-Rechte nötig)
-1. Branch `v2-site` mit diesem Inhalt pushen (oder nach Freigabe in `main` mergen).
-2. Settings → Pages → Source: Deploy from a branch → `v2-site` (bzw. `main`) / root.
-3. Custom domain: `injektoren-ausbau-mobile.de` (CNAME-Datei liegt bereits im Repo).
-4. **Domain verifizieren** (Profil → Settings → Pages → Add domain). GitHub zeigt einen TXT-Record `_github-pages-challenge-vytahovanivstrikurenovo-afk` mit einem Code. Der muss in Webglobe-DNS angelegt werden. Das ist wegen des Wildcard-Records besonders wichtig (Schutz vor Domain-Takeover).
+### 2.1 Vorher auf GitHub (Repo `tomasbermann14-byte/injektoren-ausbau-mobile`)
+Die Website ist bereits als Vorschau veröffentlicht: https://tomasbermann14-byte.github.io/injektoren-ausbau-mobile/ (GitHub Pages, Branch `main`, Ordner `/`).
+**Bewusst noch OHNE CNAME-Datei und OHNE Custom Domain**, denn solange die Domain noch auf Webglobe zeigt (HTTP 403), würde eine Custom Domain die github.io-Vorschau auf die kaputte Domain umleiten.
+
+Erst **nach Freigabe der DNS-Änderung**, zusammen mit dieser:
+1. **Domain verifizieren:** GitHub-Profil → Settings → Pages → Add a domain → `injektoren-ausbau-mobile.de`. GitHub zeigt einen TXT-Record `_github-pages-challenge-tomasbermann14-byte` mit einem Code. Diesen in Webglobe-DNS anlegen und auf „Verify“ klicken. Wegen des Wildcard-Records ist das besonders wichtig (Schutz vor Domain-Takeover).
+2. DNS-Records aus 2.2 setzen.
+3. Repo → Settings → Pages → Custom domain: `injektoren-ausbau-mobile.de` eintragen. Das legt automatisch die Datei `CNAME` im Branch an (Vorlage liegt auf der Box unter `/workspace/injektoren-ausbau-mobile-v2-tools/assets-later/CNAME`).
+4. Nach erfolgreichem DNS-Check „Enforce HTTPS“ aktivieren.
 
 ### 2.2 Änderungen in Webglobe-DNS (benötigt Webglobe-Login + Freigabe Tomáš)
 | Aktion | Name | Typ | Neuer Wert |
@@ -48,8 +52,8 @@ Werte geprüft gegen GitHub Docs „Managing a custom domain for your GitHub Pag
 | anlegen | @ | AAAA | 2606:50c0:8002::153 |
 | anlegen | @ | AAAA | 2606:50c0:8003::153 |
 | löschen | www | A | 195.181.249.108 |
-| anlegen | www | CNAME | vytahovanivstrikurenovo-afk.github.io. |
-| anlegen | _github-pages-challenge-vytahovanivstrikurenovo-afk | TXT | (Code aus GitHub) |
+| anlegen | www | CNAME | tomasbermann14-byte.github.io. |
+| anlegen | _github-pages-challenge-tomasbermann14-byte | TXT | (Code aus GitHub) |
 
 Empfehlung: TTL der zu ändernden Records 24 h vorher auf 300 s senken (falls Webglobe das erlaubt), um schnell zurückrollen zu können.
 
@@ -82,5 +86,5 @@ Etwa zu Cloudflare (kostenlos, Konto nötig) oder zu einem Registrar.
 
 ## 4. Was Freigabe / Zugang von Tomáš braucht
 1. Funktionierender Webglobe-Login (beide gespeicherten Logins wurden abgelehnt) → für jede DNS-Änderung.
-2. Schreibzugriff auf GitHub-Repo `vytahovanivstrikurenovo-afk/injektoren-ausbau-mobile` (der verbundene GitHub-Account `tomasbermann14-byte` bekommt 403) → Push + Pages aktivieren + Domain verifizieren.
+2. Domain-Verifizierung bei GitHub (Account `tomasbermann14-byte`) + Custom Domain im neuen Repo `tomasbermann14-byte/injektoren-ausbau-mobile` (siehe 2.1). Das alte Repo `vytahovanivstrikurenovo-afk/injektoren-ausbau-mobile` wird nicht mehr verwendet.
 3. Freigabe der DNS-Änderungen aus 2.2 (und optional 2.3).
