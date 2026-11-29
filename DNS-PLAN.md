@@ -12,7 +12,7 @@ Alle Ist-Werte wurden live über Google DoH (`https://dns.google/resolve`) abgef
 | @ | A | 195.181.249.108 (Webglobe-Webhosting, liefert derzeit HTTP 403) | 3600 |
 | @ | AAAA | – (keiner) | – |
 | www | A | 195.181.249.108 | 3600 |
-| @ | MX | 10 email.webglobe.cz, 10 email2.webglobe.cz, 10 email3.webglobe.cz, 10 email4.webglobe.cz | 1800 |
+| @ | MX | 10 email.webglobe.cz, 10 email2.webglobe.cz, 10 email3.webglobe.cz, 10 email4.webglobe.cz | ~1800 (cache 1790) |
 | @ | TXT | `v=spf1 a mx include:_spf.webglobe.cz -all` | 3600 |
 | @ | TXT | `v=spf2.0/mfrom,pra +a +mx include:_spf2.webglobe.cz -all` | 3600 |
 | _dmarc | TXT | `v=DMARC1; p=none;` | 3600 |
