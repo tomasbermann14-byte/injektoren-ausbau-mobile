@@ -1,0 +1,32 @@
+/* RENOVO – doplňky 2026-10-07: tlačítko Facebook + odznak s počtem vytažení */
+:root{--fb:#1877F2}
+.btn-fb{background:var(--fb);color:#fff}
+.btn-fb:hover{background:#3b8cf5;color:#fff}
+.callbar .btn-fb{flex:0 0 auto;padding-left:12px;padding-right:12px}
+.callbar .btn-fb .fb-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.foot-fb{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.foot-fb svg{width:16px;height:16px;color:var(--fb);flex:none}
+.foot-fb:hover{color:var(--fb)}
+@media (max-width:480px){
+  .callbar .btn-fb{padding:10px 11px}
+  .callbar .btn-call,.callbar .btn-wa{flex:0 0 auto;padding-left:8px;padding-right:8px}
+  .callbar .btn-pouceni{flex:1 1 0;min-width:0}
+}
+@media (max-width:400px){.callbar .btn-pouceni svg{display:none}}
+@media (max-width:360px){.callbar .btn-call,.callbar .btn-wa{padding-left:5px;padding-right:5px}.callbar .btn-fb{padding:9px 8px}}
+@media (max-width:340px){.callbar .btn-call svg{display:none}}
+/* Odznak „xxx úspěšných vytažení“ (číslo se načítá z /pocet-vytazeni.txt) */
+.pocet-badge{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;
+  padding:7px 13px 7px 9px;border-radius:999px;background:rgba(15,16,18,.58);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.16);
+  color:var(--text);font-size:.86rem;line-height:1.2;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none}
+.pocet-badge[hidden]{display:none}
+.pocet-badge svg{width:18px;height:18px;color:var(--signal);flex:none}
+.pocet-badge strong{color:var(--signal);font-weight:800;font-size:.98rem}
+@media (max-width:480px){.pocet-badge{left:9px;bottom:9px;font-size:.8rem;padding:6px 11px 6px 8px}}
+/* Typy motorů u značek (2026-10-08) */
+.brands li small{font-weight:500;font-size:.82em;color:var(--muted);margin-left:5px;white-space:nowrap}
+
+/* Impressum/Datenschutz */
+.legal h2{font-size:1.15rem;margin:1.6em 0 .4em;overflow-wrap:anywhere;hyphens:auto}
+.legal p{margin:.4em 0}

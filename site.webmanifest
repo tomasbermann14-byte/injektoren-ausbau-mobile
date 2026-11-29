@@ -1,0 +1,15 @@
+{
+  "name": "RENOVO – Ausbau von Injektoren",
+  "short_name": "RENOVO",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0f1012",
+  "background_color": "#0f1012",
+  "display": "standalone",
+  "start_url": "./"
+}
