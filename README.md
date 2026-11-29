@@ -4,7 +4,7 @@ Statische, mobile-first Website (Deutsch) für Renovo Servis – Tomáš Bermann
 Kein Build nötig: die HTML-Dateien werden direkt von GitHub Pages ausgeliefert.
 
 Seiten: `index.html` (Start), `leistungen.html`, `ueber-uns.html`, `kontakt.html`, `impressum.html`, `datenschutz.html`, `404.html`.
-Weitere: `style.css`, `favicon.svg`, `sitemap.xml`, `robots.txt`, `.nojekyll`.
+Weitere: `style.css`, `favicon.svg`, `apple-touch-icon.png`, `og-image.png`, `sitemap.xml`, `robots.txt`, `.nojekyll`.
 
 Vorschau: https://tomasbermann14-byte.github.io/injektoren-ausbau-mobile/
 Die `CNAME`-Datei (Custom Domain) wird erst nach der DNS-Umstellung ergänzt, siehe `DNS-PLAN.md`.
