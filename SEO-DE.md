@@ -52,3 +52,8 @@ git push --force-with-lease origin main
 ```
 
 `v2-baseline` je starší (62344ec) než současný obsah z Drive na `main` (11d3e6f / a5b3970). Pro vrácení jen SEO změn použijte `a5b3970`.
+
+
+## Druhá vlna (zkrácení textů)
+
+Další commit na stejné větvi `seo-de`: kratší německé H2/H3 a zhuštěné odstavce, bez nových faktů. Právní stránky beze změny. Podrobný před/po záznam je v `/workspace/seo-prep/CHANGES-2.md` (mimo repo, nepublikováno).
