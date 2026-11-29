@@ -1,7 +1,7 @@
 # DNS-Plan – injektoren-ausbau-mobile.de → GitHub Pages (ENTWURF, nichts live geändert)
 
 Stand: 29.11.2026, 14:45 (Europe/Prague). Erstellt von Grok Bot. **Nichts davon ist umgesetzt.**
-Erneut live abgeglichen am 29.11.2026, 15:25 (Europe/Prague): unverändert (SOA-Serial weiterhin 2026112701, A weiterhin 195.181.249.108).
+Erneut live abgeglichen am 29.11.2026, ca. 15:10 (Europe/Prague): unverändert (SOA-Serial weiterhin 2026112701, A weiterhin 195.181.249.108).
 Alle Ist-Werte wurden live über Google DoH (`https://dns.google/resolve`) abgefragt, nicht über den Box-Resolver (der läuft über einen Proxy).
 
 ## 1. Ist-Zustand (live verifiziert)
