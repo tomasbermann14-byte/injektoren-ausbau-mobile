@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://injektoren-ausbau-mobile.de/sitemap.xml
+Sitemap: https://injektoren-ausbau-mobile.eu/sitemap.xml
