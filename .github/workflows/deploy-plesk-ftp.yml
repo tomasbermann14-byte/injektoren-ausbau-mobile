@@ -1,0 +1,38 @@
+# Manual FTP deploy of the static site to EuroDNS Plesk
+# (injektoren-ausbau-mobile.eu, document root httpdocs/).
+# Triggered only by workflow_dispatch so nothing runs before
+# repository secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD exist.
+name: Nahrát web na Plesk (FTP)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Upload site to httpdocs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Upload to Plesk over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: httpdocs/
+          protocol: ftp
+          port: 21
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/.nojekyll
+            **/README.md
+            **/DNS-PLAN.md
+            **/SEO-DE.md
+            **/node_modules/**
